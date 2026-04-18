@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guest Session Dashboard</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; line-height: 1.5; }
+      table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+      th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+      th { background: #f7f7f7; }
+      pre { white-space: pre-wrap; word-break: break-word; }
+    </style>
+  </head>
+  <body>
+    <h1>Guest Session Dashboard</h1>
+    <p>Fetches the tracked guest sessions from the backend.</p>
+    <button id="refresh">Refresh</button>
+    <div id="output"></div>
+
+    <script>
+      const output = document.getElementById('output');
+      const refresh = document.getElementById('refresh');
+      const apiUrl = 'http://localhost:8080/api/sessions';
+
+      async function loadSessions() {
+        output.innerHTML = 'Loading...';
+        try {
+          const response = await fetch(apiUrl);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const sessions = await response.json();
+          if (!sessions.length) {
+            output.innerHTML = '<p>No sessions found yet.</p>';
+            return;
+          }
+
+          const tableRows = sessions.map(session => {
+            return `<tr>
+              <td>${session.fingerprintId}</td>
+              <td>${session.userId || '-'}</td>
+              <td>${session.firstSeen}</td>
+              <td>${session.lastSeen}</td>
+              <td><pre>${JSON.stringify(session.events, null, 2)}</pre></td>
+            </tr>`;
+          }).join('');
+
+          output.innerHTML = `<table>
+            <thead>
+              <tr><th>Fingerprint</th><th>Linked User</th><th>First Seen</th><th>Last Seen</th><th>Events</th></tr>
+            </thead>
+            <tbody>${tableRows}</tbody>
+          </table>`;
+        } catch (error) {
+          output.innerHTML = `<p>Error loading sessions: ${error.message}</p>`;
+        }
+      }
+
+      refresh.addEventListener('click', loadSessions);
+      loadSessions();
+    </script>
+  </body>
+</html>
