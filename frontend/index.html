@@ -1,26 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Guest Fingerprinting Demo</title>
-    <style>
-      body { font-family: Arial, sans-serif; margin: 24px; line-height: 1.6; }
-      .card { border: 1px solid #ddd; border-radius: 8px; padding: 18px; max-width: 800px; }
-      button { margin-top: 12px; padding: 10px 16px; font-size: 1rem; }
-      .status { margin-top: 12px; font-size: 0.95rem; color: #333; }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guest Fingerprinting Portal</title>
   </head>
   <body>
-    <div class="card">
-      <h1>Guest Fingerprinting Prototype</h1>
-      <p>This page captures a guest fingerprint, sends page-view events to the backend, and supports click/time-on-page tracking.</p>
-      <button id="actionButton">Send Click Event</button>
-      <div class="status" id="status">Initializing fingerprint capture...</div>
-      <p>Open <code>frontend/dashboard.html</code> to inspect captured sessions.</p>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@4/dist/fp.min.js"></script>
-    <script src="app.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
